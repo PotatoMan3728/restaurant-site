@@ -243,12 +243,12 @@ export default function Gallery() {
               to the parent element" — so clicking the image does nothing
               except what we specifically tell it to do
               ============================================================ */}
-                    <div className="relative max-w-4xl w-full mx-6" onClick={(e) => e.stopPropagation()}>
+                    <div className="relative max-w-4xl w-full mx-4 md:mx-6" onClick={(e) => e.stopPropagation()}>
                         {/* The full size image */}
                         <img
                             src={images[selectedImage].url}
                             alt={images[selectedImage].label}
-                            className="w-full max-h-[75vh] object-contain"
+                            className="w-full max-h-[60vh] object-contain"
                         />
 
                         {/* Image label */}
@@ -277,8 +277,9 @@ export default function Gallery() {
                         </button>
 
                         {/* Previous arrow */}
+                        {/* Previous arrow */}
                         <button
-                            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-14 text-white/60 hover:text-white text-3xl transition-colors"
+                            className="absolute left-2 md:-translate-x-14 md:left-0 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-3xl transition-colors bg-black/50 w-10 h-10 flex items-center justify-center"
                             onClick={() =>
                                 setSelectedImage(
                                     (selectedImage - 1 + images.length) % images.length
@@ -290,7 +291,7 @@ export default function Gallery() {
 
                         {/* Next arrow */}
                         <button
-                            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-14 text-white/60 hover:text-white text-3xl transition-colors"
+                            className="absolute right-2 md:translate-x-14 md:right-0 top-1/2 -translate-y-1/2 text-white/60 hover:text-white text-3xl transition-colors bg-black/50 w-10 h-10 flex items-center justify-center"
                             onClick={() =>
                                 setSelectedImage((selectedImage + 1) % images.length)
                             }
